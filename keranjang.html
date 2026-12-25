@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POTACRUNCH - Keranjang</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="android-frame">
+    <header class="top-bar">
+      <div class="header-back">
+        <a href="index.html" class="back-btn">←</a>
+        <h1>Keranjang Saya</h1>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="kosong-box" class="empty-box" style="display: none;">
+        <div class="big-emoji">🛒</div>
+        <h3>Keranjang Masih Kosong</h3>
+        <p>Kamu belum memilih menu Potato Cheese Balls.</p>
+        <a href="index.html" class="btn-green" style="display: inline-block; width: auto; padding: 12px 24px; text-decoration: none;">
+          Lihat Menu
+        </a>
+      </div>
+
+      <div id="isi-box" style="display: none;">
+        <div class="card">
+          <div class="cart-row">
+            <img src="potato-chesee-ball.jpg" alt="Potato Cheese Balls">
+            <div class="cart-info">
+              <h4>Potato Cheese Balls</h4>
+              <p>Rp 5.000 / porsi (isi 4 pcs)</p>
+              <div class="mini-qty">
+                <button type="button" onclick="ubahQty(-1)">-</button>
+                <span id="cart-qty">1</span>
+                <button type="button" onclick="ubahQty(1)">+</button>
+              </div>
+            </div>
+            <div class="cart-price" id="cart-subtotal">Rp 5.000</div>
+          </div>
+        </div>
+
+        <form onsubmit="kirimPesanan(event)">
+          <div class="card">
+            <h3>Pilihan Saus & Catatan</h3>
+            <div class="input-group">
+              <label>Varian Saus</label>
+              <select id="saus">
+                <option value="Saus Sambal + Mayones">Saus Sambal + Mayones (Komplit)</option>
+                <option value="Mayones Saja">Mayones Saja (Tidak Pedas)</option>
+                <option value="Saus Sambal Ekstra Pedas">Saus Sambal Ekstra Pedas</option>
+                <option value="Original (Tanpa Saus)">Original (Tanpa Saus)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Catatan (Opsional)</label>
+              <input type="text" id="catatan" placeholder="Contoh: Goreng agak garing">
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Data Pemesan</h3>
+            <div class="input-group">
+              <label>Nama Lengkap</label>
+              <input type="text" id="nama" placeholder="Masukkan nama kamu" required>
+            </div>
+            <div class="input-group">
+              <label>Kelas / Alamat Pengantaran</label>
+              <input type="text" id="alamat" placeholder="Contoh: XI IPA 2 / Kantin Meja 4" required>
+            </div>
+          </div>
+
+          <div class="card summary-card">
+            <div class="sum-line">
+              <span>Jumlah Total</span>
+              <span id="sum-pcs">1 Porsi (4 pcs)</span>
+            </div>
+            <hr>
+            <div class="sum-line total-akhir">
+              <span>Total Harga</span>
+              <span id="sum-total">Rp 5.000</span>
+            </div>
+          </div>
+
+          <div style="padding: 0 15px 20px;">
+            <button type="submit" class="btn-green">Pesan Sekarang</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-link">
+        <span class="icon">🍽️</span>
+        <span>Menu</span>
+      </a>
+      <a href="keranjang.html" class="nav-link active">
+        <span class="icon">🛒</span>
+        <span>Keranjang</span>
+      </a>
+      <a href="pesanan.html" class="nav-link">
+        <span class="icon">🧾</span>
+        <span>Pesanan</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const HARGA = 5000;
+    const ISI = 4;
+
+    function ambilQty() {
+      return parseInt(localStorage.getItem('potacrunch_qty')) || 0;
+    }
+
+    function ubahQty(ubah) {
+      let qty = ambilQty() + ubah;
+      if (qty < 0) qty = 0;
+      localStorage.setItem('potacrunch_qty', qty);
+      renderKeranjang();
+    }
+
+    function renderKeranjang() {
+      const qty = ambilQty();
+      const kosongBox = document.getElementById('kosong-box');
+      const isiBox = document.getElementById('isi-box');
+
+      if (qty === 0) {
+        kosongBox.style.display = 'block';
+        isiBox.style.display = 'none';
+      } else {
+        kosongBox.style.display = 'none';
+        isiBox.style.display = 'block';
+
+        const totalRp = 'Rp ' + (qty * HARGA).toLocaleString('id-ID');
+        document.getElementById('cart-qty').innerText = qty;
+        document.getElementById('cart-subtotal').innerText = totalRp;
+        document.getElementById('sum-pcs').innerText = `${qty} Porsi (${qty * ISI} pcs)`;
+        document.getElementById('sum-total').innerText = totalRp;
+      }
+    }
+
+    function kirimPesanan(e) {
+      e.preventDefault();
+      const qty = ambilQty();
+      const dataPesanan = {
+        id: '#PTC-' + Math.floor(100 + Math.random() * 900),
+        nama: document.getElementById('nama').value,
+        alamat: document.getElementById('alamat').value,
+        saus: document.getElementById('saus').value,
+        catatan: document.getElementById('catatan').value,
+        porsi: qty,
+        pcs: qty * ISI,
+        total: 'Rp ' + (qty * HARGA).toLocaleString('id-ID')
+      };
+
+      localStorage.setItem('potacrunch_order', JSON.stringify(dataPesanan));
+      localStorage.setItem('potacrunch_qty', 0);
+      window.location.href = 'pesanan.html';
+    }
+
+    renderKeranjang();
+  </script>
+</body>
+</html>

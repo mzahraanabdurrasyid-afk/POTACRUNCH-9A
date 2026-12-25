@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POTACRUNCH - Pesanan Saya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="android-frame">
+    <header class="top-bar">
+      <div>
+        <h1>🧾 Pesanan Saya</h1>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="no-order" class="empty-box" style="display: none;">
+        <div class="big-emoji">📋</div>
+        <h3>Belum Ada Pesanan Aktif</h3>
+        <p>Yuk pesan Potato Cheese Balls hangat sekarang!</p>
+        <a href="index.html" class="btn-green" style="display: inline-block; width: auto; padding: 12px 24px; text-decoration: none;">
+          Pesan Sekarang
+        </a>
+      </div>
+
+      <div id="has-order" style="display: none;">
+        <div class="status-card">
+          <span class="pill-proses">⏳ Sedang Diproses</span>
+          <h3>Pesananmu sedang dibuat!</h3>
+          <p>Dapur POTACRUNCH sedang menggoreng Potato Cheese Balls hangat untukmu.</p>
+        </div>
+
+        <div class="card">
+          <h3>Status Pengantaran</h3>
+          <div class="step done">
+            <div class="circle">✓</div>
+            <div>
+              <strong>Pesanan Diterima</strong>
+              <small>Pesanan telah masuk ke dapur</small>
+            </div>
+          </div>
+          <div class="step active">
+            <div class="circle">🔥</div>
+            <div>
+              <strong>Sedang Digoreng</strong>
+              <small>Estimasi selesai 5 - 10 menit</small>
+            </div>
+          </div>
+          <div class="step">
+            <div class="circle">🛵</div>
+            <div>
+              <strong>Siap Diantar / Diambil</strong>
+              <small>Menuju lokasi pemesan</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card receipt">
+          <h3>Nota Pemesanan</h3>
+          <div class="r-line"><span>No. Pesanan</span><strong id="r-id">-</strong></div>
+          <div class="r-line"><span>Nama Pemesan</span><span id="r-nama">-</span></div>
+          <div class="r-line"><span>Tujuan / Kelas</span><span id="r-alamat">-</span></div>
+          <div class="r-line"><span>Menu</span><span id="r-menu">-</span></div>
+          <div class="r-line"><span>Saus & Catatan</span><span id="r-saus">-</span></div>
+          <hr>
+          <div class="r-line total-akhir"><span>Total Harga</span><span id="r-total">-</span></div>
+        </div>
+
+        <div style="padding: 0 15px 20px;">
+          <a href="index.html" class="btn-outline">Pesan Lagi</a>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-link">
+        <span class="icon">🍽️</span>
+        <span>Menu</span>
+      </a>
+      <a href="keranjang.html" class="nav-link">
+        <span class="icon">🛒</span>
+        <span>Keranjang</span>
+      </a>
+      <a href="pesanan.html" class="nav-link active">
+        <span class="icon">🧾</span>
+        <span>Pesanan</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('potacrunch_order'));
+    if (!data) {
+      document.getElementById('no-order').style.display = 'block';
+      document.getElementById('has-order').style.display = 'none';
+    } else {
+      document.getElementById('no-order').style.display = 'none';
+      document.getElementById('has-order').style.display = 'block';
+
+      document.getElementById('r-id').innerText = data.id;
+      document.getElementById('r-nama').innerText = data.nama;
+      document.getElementById('r-alamat').innerText = data.alamat;
+      document.getElementById('r-menu').innerText = `Potato Cheese Balls (${data.porsi} Porsi / ${data.pcs} pcs)`;
+      document.getElementById('r-saus').innerText = data.catatan ? `${data.saus} (${data.catatan})` : data.saus;
+      document.getElementById('r-total').innerText = data.total;
+    }
+  </script>
+</body>
+</html>

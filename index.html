@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POTACRUNCH - Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="android-frame">
+    <header class="top-bar">
+      <div>
+        <h1>🥔 POTACRUNCH</h1>
+        <span class="badge-open">● Buka • Siap Antar</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="promo-strip">
+        🔥 <strong>Menu Spesial:</strong> Gratis Saus Sambal & Mayones setiap porsi!
+      </div>
+
+      <div class="product-banner">
+        <span class="tag-laris">Best Seller</span>
+        <img src="potato-chesee-ball.jpg" alt="Potato Cheese Balls">
+      </div>
+
+      <div class="detail-box">
+        <div class="title-price">
+          <h2>Potato Cheese Balls</h2>
+          <span class="price">Rp 5.000<small>/porsi</small></span>
+        </div>
+
+        <div class="info-pill">Isi 4 pcs per porsi • Hangat & Lumer</div>
+
+        <p class="desc">
+          Bola-bola kentang lembut pilihan yang dibalut tepung roti super renyah (crunchy) di luar, dengan isian keju mozzarella lumer di dalamnya. Digoreng dadakan saat dipesan!
+        </p>
+
+        <div class="specs">
+          <div>⏱️ Waktu buat: <strong>5 - 10 Menit</strong></div>
+          <div>🧀 Komposisi: <strong>Kentang, Keju Mozzarella, Tepung Roti</strong></div>
+        </div>
+
+        <div class="order-control">
+          <button type="button" id="btn-tambah" class="btn-green" onclick="tambahSatu()">
+            + Tambah ke Keranjang (Rp 5.000)
+          </button>
+
+          <div id="box-qty" class="qty-wrapper" style="display: none;">
+            <div class="qty-btns">
+              <button type="button" onclick="ubahQty(-1)">-</button>
+              <span id="angka-qty">1</span>
+              <button type="button" onclick="ubahQty(1)">+</button>
+            </div>
+            <a href="keranjang.html" class="btn-lanjut">
+              Keranjang (<span id="teks-total">Rp 5.000</span>) →
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-link active">
+        <span class="icon">🍽️</span>
+        <span>Menu</span>
+      </a>
+      <a href="keranjang.html" class="nav-link">
+        <span class="icon">🛒 <em id="badge-nav" class="badge-count" style="display: none;">0</em></span>
+        <span>Keranjang</span>
+      </a>
+      <a href="pesanan.html" class="nav-link">
+        <span class="icon">🧾</span>
+        <span>Pesanan</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const HARGA = 5000;
+
+    function ambilQty() {
+      return parseInt(localStorage.getItem('potacrunch_qty')) || 0;
+    }
+
+    function simpanQty(jumlah) {
+      localStorage.setItem('potacrunch_qty', jumlah);
+      updateTampilan();
+    }
+
+    function tambahSatu() {
+      simpanQty(1);
+    }
+
+    function ubahQty(ubah) {
+      let sekarang = ambilQty() + ubah;
+      if (sekarang < 0) sekarang = 0;
+      simpanQty(sekarang);
+    }
+
+    function updateTampilan() {
+      const qty = ambilQty();
+      const btnTambah = document.getElementById('btn-tambah');
+      const boxQty = document.getElementById('box-qty');
+      const badgeNav = document.getElementById('badge-nav');
+
+      if (qty > 0) {
+        btnTambah.style.display = 'none';
+        boxQty.style.display = 'flex';
+        badgeNav.style.display = 'inline-block';
+        badgeNav.innerText = qty;
+        document.getElementById('angka-qty').innerText = qty;
+        document.getElementById('teks-total').innerText = 'Rp ' + (qty * HARGA).toLocaleString('id-ID');
+      } else {
+        btnTambah.style.display = 'block';
+        boxQty.style.display = 'none';
+        badgeNav.style.display = 'none';
+      }
+    }
+
+    updateTampilan();
+  </script>
+</body>
+</html>
